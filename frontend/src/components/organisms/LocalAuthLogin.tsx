@@ -53,7 +53,18 @@ export function LocalAuthLogin({ onAuthenticated }: LocalAuthLoginProps) {
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const cleaned = token.trim();
+
+    const submittedInput = event.currentTarget.elements.namedItem(
+      "local-auth-token",
+    );
+    const submittedValue =
+      submittedInput instanceof HTMLInputElement ? submittedInput.value : token;
+
+    if (submittedValue !== token) {
+      setToken(submittedValue);
+    }
+
+    const cleaned = submittedValue.trim();
     if (!cleaned) {
       setError("Bearer token is required.");
       return;
